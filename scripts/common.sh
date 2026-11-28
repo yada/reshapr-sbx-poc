@@ -8,7 +8,7 @@ SANDBOX="${SANDBOX:-reshapr-sbx}"
 AGENT="${AGENT:-claude}"
 PORT="${PORT:-7777}"
 EXPOSITION="${EXPOSITION:-reshapr/open-meteo-weather-forecast-api-1-0-default}"
-RELEASE="${RESHAPR_RELEASE:-1.1.1}"   # reShapr release for `reshapr run -r` and the CLI
+RELEASE="${RESHAPR_RELEASE:-1.2.1}"   # reShapr release for `reshapr run -r` and the CLI
 
 # v3 source kits are built in a builder sandbox; the host-docker path fails on
 # Docker Desktop's classic image store (OCI exporter not supported).

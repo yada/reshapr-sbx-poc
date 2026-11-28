@@ -46,7 +46,7 @@ if [ "$MODE" = outside ]; then
   check bash -c "! ${SBX[*]} exec '$SANDBOX' sh -c 'grep -rqF \"$key\" /home/agent /etc /tmp 2>/dev/null'"
 else
   say "Creating sandbox '$SANDBOX' ($BASE + reshapr-inside-sbx kit)"
-  "${SBX[@]}" create "$BASE" --name "$SANDBOX" --kit "$ROOT/sbx-kits/reshapr-inside-sbx" </dev/null 2>&1 | grep -E "Created|WARN|rror" || true
+  "${SBX[@]}" create "$BASE" --name "$SANDBOX" --kit "$ROOT/sbx-kits/reshapr-inside-sbx" --kit-arg "release=$RELEASE" </dev/null 2>&1 | grep -E "Created|WARN|rror" || true
 
   say "1. reShapr starts and the API is imported (up to 3 minutes)"
   check bash -c "for _ in \$(seq 90); do [ \"\$(${SBX[*]} exec '$SANDBOX' curl -s -o /dev/null -w '%{http_code}' -XPOST 'http://localhost:7777/mcp/$EXPOSITION' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"v\",\"version\":\"1\"}}}' 2>/dev/null)\" = 200 ] && exit 0; sleep 2; done; exit 1"
