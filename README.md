@@ -45,7 +45,7 @@ Use **inside** for an isolated, ready-made environment with a single `sbx create
 
 ## Prerequisites
 
-`sbx` 0.50.0 or later (tested on 0.49.2, 0.50.0, 0.51.0, 0.53.0 and 0.54.1), signed in (`sbx login`), and `curl`. For **outside** only: Docker (Compose v2), and the reShapr CLI (Node 22+): `npm install -g @reshapr/reshapr-cli --allow-scripts=@scarf/scarf` ([docs](https://reshapr.io/docs/tutorials/getting-started)). If `reshapr` is not on your PATH, the scripts run it with `npx @reshapr/reshapr-cli@<release>` (slower on the first run).
+`sbx` 0.50.0 or later (tested on 0.49.2, 0.50.0, 0.51.0, 0.53.0, 0.54.1 and 0.55.0), signed in (`sbx login`), and `curl`. For **outside** only: Docker (Compose v2), and the reShapr CLI (Node 22+): `npm install -g @reshapr/reshapr-cli --allow-scripts=@scarf/scarf` ([docs](https://reshapr.io/docs/tutorials/getting-started)). If `reshapr` is not on your PATH, the scripts run it with `npx @reshapr/reshapr-cli@<release>` (slower on the first run).
 
 Outside mode needs free ports 5555 and 7777 on the host (3333 with `UI=1`).
 
@@ -124,7 +124,7 @@ make validate                            # sbx kit inspect on both kits
 
 `make verify` needs **no agent or model login**; it uses `sbx exec` and `curl`. Outside proves: the agent registers `mcp-gateway`, the kit's agent-context is installed, and the API key is not in the sandbox. Inside proves: reShapr starts and imports the API, the agent has `reshapr` registered, and an MCP `initialize` → `tools/list` → `tools/call get_v1_forecast` round trip works.
 
-Results: all 6 combinations (3 agents × 2 modes) pass on sbx 0.49.2 and 0.50.0, and `make verify` passes again on 0.53.0 with reShapr 1.1.1 and on 0.54.1 with reShapr 1.2.1 (built-in `claude`, `codex` and `copilot`). The kit TCK (`kit-tck` 3.0.0-m.14) passes 19/19 on both published images. Live prompts were run for Claude, Codex and Copilot on both modes.
+Results: all 6 combinations (3 agents × 2 modes) pass on sbx 0.49.2 and 0.50.0, and `make verify` passes again on 0.53.0 with reShapr 1.1.1 and on 0.54.1 and 0.55.0 with reShapr 1.2.1 (built-in `claude`, `codex` and `copilot`). The kit TCK (`kit-tck` 3.0.0-m.14) passes 19/19 on both published images. Live prompts were run for Claude, Codex and Copilot on both modes.
 
 ### Try it without an agent login
 
